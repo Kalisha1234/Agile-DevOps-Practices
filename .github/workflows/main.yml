@@ -23,9 +23,11 @@ jobs:
           cache: maven
 
       - name: Build with Maven
+        working-directory: taskmanager
         run: mvn clean compile --no-transfer-progress
 
       - name: Run tests
+        working-directory: taskmanager
         run: mvn test --no-transfer-progress
 
       - name: Upload test results
@@ -33,16 +35,17 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-results
-          path: target/surefire-reports/
+          path: taskmanager/target/surefire-reports/
 
       - name: Package application
+        working-directory: taskmanager
         run: mvn package -DskipTests --no-transfer-progress
 
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v4
         with:
           name: taskmanager-jar
-          path: target/*.jar
+          path: taskmanager/target/*.jar
 
       - name: Build success notification
         run: echo "✅ Pipeline complete — build and all tests passed!"
