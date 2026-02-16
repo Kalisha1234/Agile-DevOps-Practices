@@ -46,7 +46,7 @@ class TaskControllerTest {
                 .andExpect(jsonPath("$.id").exists())
                 .andExpect(jsonPath("$.title").value("Buy groceries"))
                 .andExpect(jsonPath("$.description").value("Milk, eggs, bread"))
-                .andExpect(jsonPath("$.status").value("Wrong")); //This will fail, should be "TODO" but we want to see the logging of the error in the interceptor
+                .andExpect(jsonPath("$.status").value("TODO")); //This will fail, should be "TODO" but we want to see the logging of the error in the interceptor
     }
 
     @Test
